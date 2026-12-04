@@ -1,37 +1,31 @@
-// install haraka-constants globals (OK, DENY, DENYSOFT, ...) on require so
-// test files can reference them at module top-level (e.g. inside a `cases`
-// table) without first constructing a Plugin.
-require('haraka-constants').import(global)
+import * as constants from '@haraka/constants'
 
-exports.results = require('haraka-results')
-exports.result_store = exports.results
+/** @typedef {import('./lib/plugin.js').LoadedPlugin} LoadedPlugin */
+/** @typedef {import('./lib/connection.js').Connection} Connection */
+/** @typedef {import('./lib/transaction.js').Transaction} Transaction */
+/** @typedef {import('./lib/hooks.js').HookResult} HookResult */
+/** @typedef {import('./lib/stub.js').Stub} Stub */
 
-exports.connection = require('./lib/connection')
-exports.dns = require('./lib/dns')
-exports.helpers = require('./lib/helpers')
-exports.hooks = require('./lib/hooks')
-exports.assertions = require('./lib/assertions')
-exports.line_socket = require('./lib/line_socket')
-exports.logger = require('./lib/logger')
-exports.plugin = require('./lib/plugin')
+// constants become globals on import, so test files can use OK, DENY, ...
+// at module top level (e.g. in a `cases` table) before constructing a Plugin
+constants.import(globalThis)
 
-// Expose stub as both a callable (modern: `const { stub } = require(...)`)
-// and as a property (legacy: `fixtures.stub.stub()`, used widely in plugin tests).
-const stubMod = require('./lib/stub')
-exports.stub = stubMod.stub
-exports.stub.stub = stubMod.stub
-exports.transaction = require('./lib/transaction')
-exports.util_hmailitem = require('./lib/util_hmailitem')
+export { default as results, default as result_store } from '@haraka/results'
 
-// Named re-exports of the most-used helpers for convenient destructuring:
-//   const { callMail, makePlugin, makeConnection, assertDeny } = require('haraka-test-fixtures')
-const { callHook, makePlugin, makeConnection, getResult } = exports.helpers
-exports.callHook = callHook
-exports.makePlugin = makePlugin
-exports.makeConnection = makeConnection
-exports.getResult = getResult
+export * as assertions from './lib/assertions.js'
+export * as connection from './lib/connection.js'
+export * as dns from './lib/dns.js'
+export * as helpers from './lib/helpers.js'
+export * as hooks from './lib/hooks.js'
+export * as line_socket from './lib/line_socket.js'
+export { default as logger } from './lib/logger.js'
+export { default as plugin } from './lib/plugin.js'
+export * as transaction from './lib/transaction.js'
 
-const {
+export { stub } from './lib/stub.js'
+
+export { callHook, makePlugin, makeConnection, getResult } from './lib/helpers.js'
+export {
   callConnect,
   callHelo,
   callEhlo,
@@ -43,21 +37,5 @@ const {
   callQueue,
   callQueueOk,
   callDisconnect,
-} = exports.hooks
-exports.callConnect = callConnect
-exports.callHelo = callHelo
-exports.callEhlo = callEhlo
-exports.callMail = callMail
-exports.callRcpt = callRcpt
-exports.callRcptOk = callRcptOk
-exports.callData = callData
-exports.callDataPost = callDataPost
-exports.callQueue = callQueue
-exports.callQueueOk = callQueueOk
-exports.callDisconnect = callDisconnect
-
-const { assertCont, assertOk, assertDeny, assertResult } = exports.assertions
-exports.assertCont = assertCont
-exports.assertOk = assertOk
-exports.assertDeny = assertDeny
-exports.assertResult = assertResult
+} from './lib/hooks.js'
+export { assertCont, assertOk, assertDeny, assertResult } from './lib/assertions.js'

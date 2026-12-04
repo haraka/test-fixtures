@@ -1,11 +1,9 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it } = require('node:test')
+import * as constants from '@haraka/constants'
 
-const constants = require('haraka-constants')
-
-const { makeConnection, assertCont, assertOk, assertDeny, assertResult } = require('../index')
+import { makeConnection, assertCont, assertOk, assertDeny, assertResult } from '../index.js'
 
 describe('assertCont', () => {
   it('passes on undefined', () => {

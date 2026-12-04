@@ -1,16 +1,15 @@
-'use strict'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it } from 'node:test'
 
-const assert = require('node:assert/strict')
-const path = require('node:path')
-const { describe, it } = require('node:test')
+import * as constants from '@haraka/constants'
 
-const constants = require('haraka-constants')
-
-const { callHook, makePlugin, makeConnection, getResult } = require('../index')
+import { callHook, makePlugin, makeConnection, getResult } from '../index.js'
+import Plugin from '../lib/plugin.js'
 
 describe('callHook', () => {
   it('resolves with rc and msg from next()', async () => {
-    const plugin = new (require('../lib/plugin'))(path.join('test', 'fixtures', 'hook-plugin'))
+    const plugin = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
     plugin.register()
     const conn = makeConnection()
     const { rc, msg } = await callHook(plugin, 'hook_rcpt_echo', conn, [constants.DENY, 'no thanks'])
@@ -19,7 +18,7 @@ describe('callHook', () => {
   })
 
   it('resolves with undefined rc when next() is called with no args', async () => {
-    const plugin = new (require('../lib/plugin'))(path.join('test', 'fixtures', 'hook-plugin'))
+    const plugin = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
     plugin.register()
     const conn = makeConnection()
     const { rc, msg } = await callHook(plugin, 'hook_rcpt_echo', conn, [])
@@ -154,7 +153,7 @@ describe('makeConnection', () => {
 describe('makePlugin with configDir', () => {
   it('points plugin.config at a custom directory', () => {
     const plugin = makePlugin(path.join('test', 'fixtures', 'hook-plugin'), {
-      configDir: path.join(__dirname, 'fixtures'),
+      configDir: path.join(import.meta.dirname, 'fixtures'),
     })
     assert.ok(plugin.config)
     // module_config returns a config object with a different root than the default
@@ -163,7 +162,7 @@ describe('makePlugin with configDir', () => {
 
   it('still calls register() with configDir', () => {
     const plugin = makePlugin(path.join('test', 'fixtures', 'hook-plugin'), {
-      configDir: path.join(__dirname, 'fixtures'),
+      configDir: path.join(import.meta.dirname, 'fixtures'),
     })
     assert.ok(plugin.hooks.rcpt)
   })

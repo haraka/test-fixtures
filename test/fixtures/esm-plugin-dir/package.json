@@ -1,0 +1,6 @@
+{
+  "name": "esm-plugin-dir",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js"
+}

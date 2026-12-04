@@ -1,12 +1,10 @@
-'use strict'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it, beforeEach } from 'node:test'
 
-const assert = require('node:assert/strict')
-const path = require('node:path')
-const { describe, it, beforeEach } = require('node:test')
+import * as constants from '@haraka/constants'
 
-const constants = require('haraka-constants')
-
-const {
+import {
   makePlugin,
   makeConnection,
   callConnect,
@@ -15,8 +13,8 @@ const {
   callRcpt,
   callDataPost,
   callQueue,
-} = require('../index')
-const { resolveMethod, toAddress } = require('../lib/hooks')
+} from '../index.js'
+import { resolveMethod, toAddress } from '../lib/hooks.js'
 
 const fixturePath = path.join('test', 'fixtures', 'hook-plugin')
 

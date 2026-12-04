@@ -1,26 +1,27 @@
 [![Test][ci-img]][ci-url] [![Cover][cov-img]][cov-url] [![Qlty][qlty-img]][qlty-url]
 
-# haraka-test-fixtures
+# @haraka/test-fixtures
 
-Fixtures for testing Haraka and plugins
+Fixtures for testing Haraka and plugins. Requires Node.js 24 or later.
 
 ## Usage
 
 ```js
-const fixtures = require('haraka-test-fixtures')
+import * as fixtures from '@haraka/test-fixtures'
 ```
 
 ### Quick-start
 
 ```js
-const { beforeEach, describe, it } = require('node:test')
-const { makePlugin, makeConnection, callMail, callRcpt, assertDeny, assertResult } = require('haraka-test-fixtures')
+import { beforeEach, describe, it } from 'node:test'
+
+import { makePlugin, makeConnection, callRcpt, assertDeny, assertResult } from '@haraka/test-fixtures'
 
 describe('my-plugin', () => {
   let plugin, conn
 
   beforeEach(() => {
-    plugin = makePlugin('my-plugin', { configDir: __dirname })
+    plugin = makePlugin('my-plugin', { configDir: import.meta.dirname })
     conn = makeConnection({ ip: '1.2.3.4', mailFrom: 'sender@example.com' })
   })
 
@@ -47,9 +48,15 @@ file when it pays off (see `plugin/aliases/test/index.js` for a good example).
 - [results](https://github.com/haraka/haraka-results)
 - stub
 - transaction
-- util_hmailitem
 
 These fixtures are analogs of their like-named siblings in Haraka with varying levels of completeness. If there are functions necessary to enhance your ability to test, please do add them.
+
+## Plugin loading
+
+`makePlugin(name)` and `new fixtures.plugin(name)` load a plugin, then copy its exports onto the Plugin:
+
+- an ES module, as a single file or a package, is loaded with `require()`
+- a legacy plugin script (`exports.hook_mail = function …`) runs in a vm sandbox
 
 ---
 
@@ -60,7 +67,7 @@ These fixtures are analogs of their like-named siblings in Haraka with varying l
 ```js
 makePlugin('helo.checks') // + register()
 makePlugin('helo.checks', { register: false }) // skip register()
-makePlugin('access', { configDir: __dirname }) // override plugin.config root
+makePlugin('access', { configDir: import.meta.dirname }) // override plugin.config root
 ```
 
 `configDir` runs `plugin.config.module_config(path.resolve(configDir))` _before_
@@ -179,7 +186,7 @@ Small wrappers around the most common assertion patterns. All accept either a ra
 optional.
 
 ```js
-const { assertCont, assertOk, assertDeny, assertResult } = require('haraka-test-fixtures')
+import { assertCont, assertOk, assertDeny, assertResult } from '@haraka/test-fixtures'
 
 assertCont(r) // rc is undefined or CONT
 assertOk(r, /accepted/) // rc === OK + optional msg match
@@ -202,7 +209,7 @@ belongs as a test-local helper, not in this library. See
 `fixtures.stub` creates a stub function that records all calls.
 
 ```js
-const { stub } = require('haraka-test-fixtures')
+import { stub } from '@haraka/test-fixtures'
 
 const s = stub('return-value')
 s('arg1', 'arg2')
@@ -219,11 +226,11 @@ s.reset() // clears all tracking state
 ### dns
 
 A tiny, zero-dependency test DNS server (UDP) for exercising the real
-`node:dns` → `haraka-net-utils` → plugin path.
+`node:dns` → `@haraka/net-utils` → plugin path.
 Configure per-name records and failure modes, then point a resolver at it.
 
 ```js
-const fixtures = require('haraka-test-fixtures')
+import * as fixtures from '@haraka/test-fixtures'
 
 const dns = await fixtures.dns.start({
   'good.example': {
@@ -239,8 +246,9 @@ const dns = await fixtures.dns.start({
 const resolver = dns.resolver({ timeout: 500 })
 await resolver.resolveMx('good.example')
 
-// or point an existing Resolver / haraka-net-utils dns_config at it:
-const restore = dns.patch(require('haraka-net-utils/lib/dns_config'))
+// or point an existing Resolver, or anything with getDnsResolver(), at it:
+import * as net_utils from '@haraka/net-utils'
+const restore = dns.patch(net_utils)
 // ... run code that calls net_utils.get_mx() ...
 restore()
 

@@ -1,9 +1,7 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it, beforeEach } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it, beforeEach } = require('node:test')
-
-const transaction = require('../lib/transaction')
+import * as transaction from '../lib/transaction.js'
 
 describe('transaction', () => {
   it('exports createTransaction', () => {

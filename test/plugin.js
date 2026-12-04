@@ -1,8 +1,10 @@
-const assert = require('node:assert/strict')
-const path = require('node:path')
-const { describe, it, beforeEach } = require('node:test')
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it, beforeEach } from 'node:test'
 
-const Plugin = require('../lib/plugin')
+import { DENY } from '@haraka/constants'
+
+import Plugin from '../lib/plugin.js'
 
 describe('plugin', () => {
   it('exports a Plugin function', () => {
@@ -88,6 +90,59 @@ describe('plugin', () => {
     it('returns undefined for a non-existent plugin', () => {
       const result = plugin._get_plugin_path('nonexistent-plugin')
       assert.equal(result, undefined)
+    })
+  })
+
+  describe('haraka_require', () => {
+    it('returns the logger object, as legacy plugins expect', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      assert.equal(typeof pi.haraka_require('logger').loginfo, 'function')
+      assert.equal(typeof pi.core_require('logger').add_log_methods, 'function')
+    })
+
+    it('returns the Plugin class', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      assert.equal(pi.haraka_require('plugin'), Plugin)
+    })
+  })
+
+  describe('ES module plugins', () => {
+    it('loads a single-file ES module plugin', async () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin'))
+      pi.register()
+      assert.equal(pi.registered, true)
+      assert.deepEqual(pi.hooks.mail, ['mail_deny'])
+      const result = await new Promise((resolve) => pi.mail_deny((rc, msg) => resolve({ rc, msg })))
+      assert.deepEqual(result, { rc: DENY, msg: `${pi.name} says no` })
+    })
+
+    it('loads a hashbang-prefixed ES module plugin', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hashbang-plugin'))
+      pi.register()
+      assert.equal(pi.registered, true)
+    })
+
+    it('gives a single-file ES module plugin the server global', () => {
+      delete globalThis.server
+      const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin'))
+      assert.deepEqual(pi.server_notes(), {})
+    })
+
+    it('loads an ES module package plugin', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin-dir'))
+      pi.register()
+      assert.equal(pi.registered, true)
+      assert.equal(typeof pi.hook_connect, 'function')
+    })
+
+    it('gives a legacy plugin script its __dirname', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'dirname-plugin'))
+      assert.equal(pi.plugin_dir, path.resolve('test', 'fixtures'))
+    })
+
+    it('still runs a legacy plugin file in the vm sandbox', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      assert.ok(!pi._get_code(pi.plugin_path).includes('require("'))
     })
   })
 

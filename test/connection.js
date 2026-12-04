@@ -1,9 +1,9 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it, beforeEach } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it, beforeEach } = require('node:test')
+import { Address } from '@haraka/email-address'
 
-const connection = require('../lib/connection')
+import * as connection from '../lib/connection.js'
 
 describe('basic', () => {
   it('is a function', () => {
@@ -189,7 +189,6 @@ describe('capabilities & TLS', () => {
 // Hook responder methods are used by integration-style plugin tests to
 // drive the mail/rcpt/data flow and record results + counts.
 describe('hook responders', () => {
-  const { Address } = require('@haraka/email-address')
   let conn
 
   beforeEach(() => {
