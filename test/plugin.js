@@ -93,6 +93,19 @@ describe('plugin', () => {
     })
   })
 
+  describe('haraka_require', () => {
+    it('returns the logger object, as legacy plugins expect', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      assert.equal(typeof pi.haraka_require('logger').loginfo, 'function')
+      assert.equal(typeof pi.core_require('logger').add_log_methods, 'function')
+    })
+
+    it('returns the Plugin class', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      assert.equal(pi.haraka_require('plugin'), Plugin)
+    })
+  })
+
   describe('ES module plugins', () => {
     it('loads a single-file ES module plugin', async () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin'))
