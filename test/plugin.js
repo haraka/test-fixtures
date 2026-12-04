@@ -116,6 +116,12 @@ describe('plugin', () => {
       assert.deepEqual(result, { rc: DENY, msg: `${pi.name} says no` })
     })
 
+    it('loads a hashbang-prefixed ES module plugin', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hashbang-plugin'))
+      pi.register()
+      assert.equal(pi.registered, true)
+    })
+
     it('loads an ES module package plugin', () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin-dir'))
       pi.register()

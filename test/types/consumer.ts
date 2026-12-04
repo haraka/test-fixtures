@@ -43,6 +43,7 @@ const calls: number = s.callCount
 fixtures.stub.stub()
 
 const legacy = new fixtures.plugin('test/fixtures/hook-plugin')
+const legacyHook: unknown = legacy.hook_rcpt_echo
 const conn2 = fixtures.connection.createConnection()
 const txn = fixtures.transaction.createTransaction()
 fixtures.logger.loglevel = fixtures.logger.levels.DEBUG
@@ -83,6 +84,8 @@ async function okHooks() {
 }
 
 void [
+  level,
+  legacyHook,
   name,
   pass,
   called,
