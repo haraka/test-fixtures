@@ -4,6 +4,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [2.0.1] - 2026-12-04
+
+- fix: responders take numeric return codes
+- fix: rcpt_respond: CONT is OK when relaying
+- fix: add Connection.fail(), used on client close
+- fix: inherits() compiles the parent once
+- fix: quote package plugin paths safely
+
 ### [2.0.0] - 2026-12-04
 
 - change: renamed to @haraka/test-fixtures
@@ -335,3 +343,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [1.7.1]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.1
 [1.7.2]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.2
 [2.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.0
+[2.0.1]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.1
