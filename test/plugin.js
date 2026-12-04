@@ -122,6 +122,12 @@ describe('plugin', () => {
       assert.equal(pi.registered, true)
     })
 
+    it('gives a single-file ES module plugin the server global', () => {
+      delete globalThis.server
+      const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin'))
+      assert.deepEqual(pi.server_notes(), {})
+    })
+
     it('loads an ES module package plugin', () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'esm-plugin-dir'))
       pi.register()
