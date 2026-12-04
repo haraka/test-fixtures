@@ -1,3 +1,4 @@
+import { OK } from '@haraka/constants'
 import * as fixtures from '@haraka/test-fixtures'
 import type { Connection, HookResult, LoadedPlugin, Stub } from '@haraka/test-fixtures'
 import {
@@ -67,6 +68,14 @@ const quiet = makeConnection({ stubLogs: true })
 quiet.loginfo('hello')
 const logged: boolean | undefined = quiet.loginfo.called
 txn.logdebug('txn')
+txn.end_data()
+txn.set_banner('banner')
+conn2.init_transaction()
+conn2.reset_transaction()
+conn2.respond(250, 'ok')
+conn2.mail_respond(OK)
+fixtures.logger.loginfo('logger')
+const level: number = fixtures.logger.LOGDEBUG
 
 async function okHooks() {
   await fixtures.callRcptOk(plugin, conn, 'b@example.com')
