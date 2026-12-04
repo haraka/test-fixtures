@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 - fix: responders take numeric return codes
 - fix: rcpt_respond: CONT is OK when relaying
-- fix: add Connection.fail(), used on client close
+- fix: add Connection.fail() for client close
 - fix: inherits() compiles the parent once
 - fix: quote package plugin paths safely
 
