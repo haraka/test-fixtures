@@ -1,8 +1,8 @@
-const assert = require('node:assert/strict')
-const path = require('node:path')
-const { describe, it } = require('node:test')
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { describe, it } from 'node:test'
 
-const fixtures = require('../index')
+import * as fixtures from '../index.js'
 
 describe('test-fixtures', () => {
   it('stub', () => {
@@ -34,9 +34,5 @@ describe('test-fixtures', () => {
     const rs = new fixtures.result_store()
     // console.log(rs);
     assert.equal('function', typeof rs.add)
-  })
-
-  it('util_hmailitem', () => {
-    assert.equal('function', typeof fixtures.util_hmailitem.newMockHMailItem)
   })
 })

@@ -4,6 +4,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [2.0.0] - 2026-12-04
+
+- change: renamed to @haraka/test-fixtures
+- change: ESM; .d.ts generated from JSDoc
+- change: require Node 24+
+- change: remove util_hmailitem
+- feat: load ES module plugins
+- dep: use the @haraka/* libraries
+- fix: HARAKA env no longer breaks plugin config
+
 ### [1.7.2] - 2026-06-20
 
 - fix: strip `haraka-plugin-` prefix from `plugin.name`, matching Haraka
@@ -324,3 +334,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [1.7.0]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.0
 [1.7.1]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.1
 [1.7.2]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.2
+[2.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.0

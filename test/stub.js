@@ -1,9 +1,8 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it } = require('node:test')
-
-const { stub } = require('../index')
+import * as fixtures from '../index.js'
+import { stub } from '../index.js'
 
 describe('stub', () => {
   it('is a function', () => {
@@ -11,7 +10,6 @@ describe('stub', () => {
   })
 
   it('back-compat: fixtures.stub.stub still works', () => {
-    const fixtures = require('../index')
     assert.equal(typeof fixtures.stub.stub, 'function')
     const s = fixtures.stub.stub('back-compat')
     assert.equal(s(), 'back-compat')

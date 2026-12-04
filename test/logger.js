@@ -1,7 +1,7 @@
-const assert = require('node:assert/strict')
-const { describe, it, beforeEach, afterEach } = require('node:test')
+import assert from 'node:assert/strict'
+import { describe, it, beforeEach, afterEach } from 'node:test'
 
-const logger = require('../lib/logger')
+import logger from '../lib/logger.js'
 
 const plugin = { name: 'mock_plugin' }
 

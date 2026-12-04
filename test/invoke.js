@@ -1,11 +1,9 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it } = require('node:test')
+import * as constants from '@haraka/constants'
 
-const constants = require('haraka-constants')
-
-const { invoke, normalize } = require('../lib/invoke')
+import { invoke, normalize } from '../lib/invoke.js'
 
 describe('invoke', () => {
   it('resolves with {rc, msg} from a callback-style hook', async () => {

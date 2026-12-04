@@ -1,9 +1,8 @@
-'use strict'
+import assert from 'node:assert/strict'
+import { Resolver } from 'node:dns/promises'
+import { describe, it, before, after } from 'node:test'
 
-const assert = require('node:assert/strict')
-const { describe, it, before, after } = require('node:test')
-
-const fixtures = require('../index')
+import * as fixtures from '../index.js'
 
 describe('dns fixture', () => {
   let server, resolver
@@ -108,7 +107,6 @@ describe('dns fixture', () => {
   })
 
   it('patch() points an existing Resolver at the test server', async () => {
-    const { Resolver } = require('node:dns').promises
     const other = new Resolver({ timeout: 300, tries: 1 })
     const restore = server.patch(other)
     server.setZone('patched.example', { a: ['7.7.7.7'] })
