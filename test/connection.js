@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
 import { describe, it, beforeEach } from 'node:test'
 
 import { Address } from '@haraka/email-address'
+import * as constants from '@haraka/constants'
 
 import * as connection from '../lib/connection.js'
 
@@ -186,6 +188,19 @@ describe('capabilities & TLS', () => {
   })
 })
 
+describe('client events', () => {
+  it('disconnects when the client closes, without throwing', () => {
+    const client = new EventEmitter()
+    client.remoteAddress = '192.0.2.1'
+    client.remotePort = 1025
+    client.destroy = () => {}
+    const conn = connection.createConnection(client)
+    client.emit('close')
+    assert.equal(conn.state, constants.connection.state.DISCONNECTING)
+    assert.equal(conn.remote.closed, true)
+  })
+})
+
 // Hook responder methods are used by integration-style plugin tests to
 // drive the mail/rcpt/data flow and record results + counts.
 describe('hook responders', () => {
@@ -202,6 +217,24 @@ describe('hook responders', () => {
     const res = conn.transaction.results.get('mail_from')
     assert.equal(res.action, 'accept')
     assert.equal(res.address, 'sender@example.com')
+  })
+
+  it('mail_respond takes the numeric codes Haraka passes', () => {
+    conn.mail_respond(constants.DENY)
+    assert.equal(conn.transaction.results.get('mail_from').action, 'reject')
+  })
+
+  it('rcpt_respond treats CONT as OK when relaying', () => {
+    conn.transaction.rcpt_to.push(new Address('<rcpt@example.com>'))
+    conn.relaying = true
+    conn.rcpt_respond(constants.CONT, 'relay ok')
+    assert.equal(conn.last_rcpt_msg, 'relay ok')
+    assert.equal(conn.transaction.rcpt_to.length, 1)
+  })
+
+  it('data_respond DENYSOFT does not advance to DATA', () => {
+    conn.data_respond(constants.DENYSOFT)
+    assert.notEqual(conn.state, constants.connection.state.DATA)
   })
 
   it('mail_respond deny records a reject result', () => {

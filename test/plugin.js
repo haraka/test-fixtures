@@ -93,6 +93,24 @@ describe('plugin', () => {
     })
   })
 
+  describe('inherits', () => {
+    it('compiles the parent plugin once', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
+      pi.inherits('parent-plugin')
+      assert.equal(pi.base['parent-plugin'].compiled, 1)
+    })
+  })
+
+  describe('_get_code of a package plugin', () => {
+    it('quotes any path safely', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'mock-plugin-dir'))
+      const dir = '/tmp/odd\\"); throw 1; x'
+      const pkg = path.join(dir, 'package.json')
+      const code = pi._get_code(pkg)
+      assert.ok(code.includes(`require(${JSON.stringify(path.dirname(pkg))})`))
+    })
+  })
+
   describe('haraka_require', () => {
     it('returns the logger object, as legacy plugins expect', () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
