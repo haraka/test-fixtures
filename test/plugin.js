@@ -110,6 +110,11 @@ describe('plugin', () => {
       assert.equal(typeof pi.hook_connect, 'function')
     })
 
+    it('gives a legacy plugin script its __dirname', () => {
+      const pi = new Plugin(path.join('test', 'fixtures', 'dirname-plugin'))
+      assert.equal(pi.plugin_dir, path.resolve('test', 'fixtures'))
+    })
+
     it('still runs a legacy plugin file in the vm sandbox', () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'hook-plugin'))
       assert.ok(!pi._get_code(pi.plugin_path).includes('require("'))

@@ -16,13 +16,13 @@ import {
 const plugin = makePlugin('test/fixtures/hook-plugin', { register: false })
 plugin.register()
 const name: string = plugin.name
-plugin.hook_rcpt_echo
+const hookRcptEcho: unknown = plugin.hook_rcpt_echo
 plugin.config.get('hook-plugin.ini')
 
 const conn = makeConnection({ ip: '192.0.2.1', mailFrom: 'a@example.com', rcptTo: ['b@example.com'] })
 conn.remote.ip = '192.0.2.2'
 conn.notes.seen = true
-conn.transaction?.notes
+const txnNotes: unknown = conn.transaction?.notes
 conn.results.add(plugin, { pass: 'x' })
 const pass: unknown[] = getResult(conn, plugin).pass
 
@@ -63,4 +63,30 @@ callMail(plugin, conn)
 // @ts-expect-error makeConnection takes an options object
 makeConnection('192.0.2.1')
 
-void [name, pass, called, calls, legacy, conn2, txn, hooks, dns, typed, hookResult]
+const quiet = makeConnection({ stubLogs: true })
+quiet.loginfo('hello')
+const logged: boolean | undefined = quiet.loginfo.called
+txn.logdebug('txn')
+
+async function okHooks() {
+  await fixtures.callRcptOk(plugin, conn, 'b@example.com')
+  await fixtures.callQueueOk(plugin, conn, '250 queued')
+}
+
+void [
+  name,
+  pass,
+  called,
+  calls,
+  legacy,
+  conn2,
+  txn,
+  hooks,
+  dns,
+  typed,
+  hookResult,
+  hookRcptEcho,
+  txnNotes,
+  logged,
+  okHooks,
+]
