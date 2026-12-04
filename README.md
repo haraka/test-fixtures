@@ -247,8 +247,9 @@ const resolver = dns.resolver({ timeout: 500 })
 await resolver.resolveMx('good.example')
 
 // or point an existing Resolver, or anything with getDnsResolver(), at it:
-const restore = dns.patch(resolver)
-// ... run code that uses the resolver ...
+import * as net_utils from '@haraka/net-utils'
+const restore = dns.patch(net_utils)
+// ... run code that calls net_utils.get_mx() ...
 restore()
 
 dns.setZone('good.example', { rcode: 'SERVFAIL' }) // mutate at runtime
