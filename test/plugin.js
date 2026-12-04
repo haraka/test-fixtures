@@ -105,8 +105,9 @@ describe('plugin', () => {
     it('quotes any path safely', () => {
       const pi = new Plugin(path.join('test', 'fixtures', 'mock-plugin-dir'))
       const dir = '/tmp/odd\\"); throw 1; x'
-      const code = pi._get_code(path.join(dir, 'package.json'))
-      assert.ok(code.includes(`require(${JSON.stringify(dir)})`))
+      const pkg = path.join(dir, 'package.json')
+      const code = pi._get_code(pkg)
+      assert.ok(code.includes(`require(${JSON.stringify(path.dirname(pkg))})`))
     })
   })
 
