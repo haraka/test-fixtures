@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+- fix: a legacy plugin's ./ require of a project file loads it from the project root
+
 ### [2.0.1] - 2026-12-04
 
 - fix: responders take numeric return codes
