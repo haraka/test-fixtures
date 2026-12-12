@@ -39,18 +39,20 @@ file when it pays off (see `plugin/aliases/test/index.js` for a good example).
 
 ### Upgrading from 2.x
 
-3.0 builds transactions with @haraka/email-message 2, as Haraka does. `transaction.message_stream.get_data()` and `add_line_end()` return promises, and passing either one a callback throws a `TypeError`:
+3.x builds transactions with @haraka/email-message 2, as Haraka does. `transaction.end_data()`, `connection.init_transaction()`, and the message stream's `get_data()` and `add_line_end()` return promises, and passing any of them a callback throws a `TypeError`. `init_transaction()` still starts the transaction before it returns.
 
 ```js
 // 2.x
+conn.init_transaction(done)
+txn.end_data(done)
 txn.message_stream.add_line_end(done)
 
 // 3.x
+await conn.init_transaction()
+await txn.end_data()
 await txn.message_stream.add_line_end()
 const message = await txn.message_stream.get_data()
 ```
-
-`transaction.end_data(cb)` still takes a callback.
 
 ## Exports
 

@@ -4,6 +4,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [3.1.0] - 2026-12-11
+
+- change: end_data and init_transaction return promises
+- doc(README): upgrading from 2.x
+
 ### [3.0.0] - 2026-12-11
 
 - BREAKING(dep): @haraka/email-message 2
@@ -352,3 +357,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [2.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.0
 [2.0.1]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.1
 [3.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v3.0.0
+[3.1.0]: https://github.com/haraka/test-fixtures/releases/tag/v3.1.0

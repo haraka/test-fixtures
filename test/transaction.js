@@ -31,20 +31,22 @@ describe('transaction', () => {
       for (const line of ['Subject: hi\r\n', '\r\n', 'body\r\n']) txn.add_data(line)
     }
 
-    it('end_data calls back once the message is stored', async () => {
+    it('end_data resolves once the message is stored', async () => {
       const txn = create()
       fill(txn)
-      await new Promise((resolve) => txn.end_data(resolve))
+      await txn.end_data()
       assert.equal((await txn.message_stream.get_data()).toString(), 'Subject: hi\r\n\r\nbody\r\n')
     })
 
-    it('end_data with no callback stores the message', async () => {
+    it('end_data resolves when the message is discarded', async () => {
       const txn = create()
+      txn.discard_data = true
       fill(txn)
-      txn.end_data()
-      const chunks = []
-      for await (const chunk of txn.message_stream) chunks.push(chunk)
-      assert.equal(Buffer.concat(chunks).toString(), 'Subject: hi\r\n\r\nbody\r\n')
+      await txn.end_data()
+    })
+
+    it('end_data(cb) throws, as in Haraka', () => {
+      assert.throws(() => create().end_data(() => {}), TypeError)
     })
 
     it('get_data(cb) throws, as in Haraka', () => {
