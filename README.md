@@ -37,6 +37,21 @@ That's the whole pattern: `makePlugin` + `makeConnection` + a typed `call<Hook>`
 optional `assert<...>` helpers. Compose into domain-specific helpers per test
 file when it pays off (see `plugin/aliases/test/index.js` for a good example).
 
+### Upgrading from 2.x
+
+3.0 builds transactions with @haraka/email-message 2, as Haraka does. `transaction.message_stream.get_data()` and `add_line_end()` return promises, and passing either one a callback throws a `TypeError`:
+
+```js
+// 2.x
+txn.message_stream.add_line_end(done)
+
+// 3.x
+await txn.message_stream.add_line_end()
+const message = await txn.message_stream.get_data()
+```
+
+`transaction.end_data(cb)` still takes a callback.
+
 ## Exports
 
 - connection

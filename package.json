@@ -1,6 +1,6 @@
 {
   "name": "@haraka/test-fixtures",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "Haraka Test Fixtures",
   "author": "Haraka Team <haraka.mail@gmail.com>",
   "license": "MIT",
@@ -32,10 +32,10 @@
     "@haraka/config": "^2.0.1",
     "@haraka/constants": "^2.0.0",
     "@haraka/email-address": "^3.1.7",
+    "@haraka/email-message": "^2.0.1",
     "@haraka/notes": "^2.0.1",
     "@haraka/results": "^3.0.1",
     "@haraka/utils": "^3.0.1",
-    "haraka-email-message": "^1.4.5",
     "ipaddr.js": "^2.5.0"
   },
   "devDependencies": {

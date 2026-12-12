@@ -24,6 +24,35 @@ describe('transaction', () => {
     newTrans.message_stream.add_line('foo\r\n')
   })
 
+  describe('message_stream', () => {
+    const create = () => transaction.createTransaction('', { headers: { max_lines: 1000 } })
+
+    const fill = (txn) => {
+      for (const line of ['Subject: hi\r\n', '\r\n', 'body\r\n']) txn.add_data(line)
+    }
+
+    it('end_data calls back once the message is stored', async () => {
+      const txn = create()
+      fill(txn)
+      await new Promise((resolve) => txn.end_data(resolve))
+      assert.equal((await txn.message_stream.get_data()).toString(), 'Subject: hi\r\n\r\nbody\r\n')
+    })
+
+    it('end_data with no callback stores the message', async () => {
+      const txn = create()
+      fill(txn)
+      txn.end_data()
+      const chunks = []
+      for await (const chunk of txn.message_stream) chunks.push(chunk)
+      assert.equal(Buffer.concat(chunks).toString(), 'Subject: hi\r\n\r\nbody\r\n')
+    })
+
+    it('get_data(cb) throws, as in Haraka', () => {
+      const txn = create()
+      assert.throws(() => txn.message_stream.get_data(() => {}), TypeError)
+    })
+  })
+
   it('can add a multiple value header', () => {
     const newTrans = transaction.createTransaction()
     newTrans.add_header('X-Test-Header', 'Has a value')
