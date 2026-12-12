@@ -4,7 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [3.0.0] - 2026-12-11
+
+- BREAKING(dep): @haraka/email-message 2
+- BREAKING: message_stream API is promise-based
 - fix: a legacy plugin's ./ require of a project file loads it from the project root
+- doc(README): upgrading from 2.x
 
 ### [2.0.1] - 2026-12-04
 
@@ -346,3 +351,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [1.7.2]: https://github.com/haraka/test-fixtures/releases/tag/v1.7.2
 [2.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.0
 [2.0.1]: https://github.com/haraka/test-fixtures/releases/tag/v2.0.1
+[3.0.0]: https://github.com/haraka/test-fixtures/releases/tag/v3.0.0
