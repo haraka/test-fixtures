@@ -69,9 +69,9 @@ const quiet = makeConnection({ stubLogs: true })
 quiet.loginfo('hello')
 const logged: boolean | undefined = quiet.loginfo.called
 txn.logdebug('txn')
-txn.end_data()
+const stored: Promise<void> = txn.end_data()
 txn.set_banner('banner')
-conn2.init_transaction()
+const started: Promise<void> = conn2.init_transaction()
 conn2.reset_transaction()
 conn2.respond(250, 'ok')
 conn2.mail_respond(OK)
@@ -85,6 +85,8 @@ async function okHooks() {
 
 void [
   level,
+  stored,
+  started,
   legacyHook,
   name,
   pass,

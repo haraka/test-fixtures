@@ -141,14 +141,15 @@ describe('transaction lifecycle', () => {
     conn = connection.createConnection()
   })
 
-  it('init_transaction invokes the done callback', () => {
-    let called = false
-    conn.init_transaction(() => {
-      called = true
-    })
+  it('init_transaction starts the transaction before it resolves', async () => {
+    const started = conn.init_transaction()
     assert.ok(conn.transaction)
     assert.ok(conn.transaction.results)
-    assert.equal(called, true)
+    await started
+  })
+
+  it('init_transaction(cb) throws, as in Haraka', () => {
+    assert.throws(() => conn.init_transaction(() => {}), TypeError)
   })
 
   it('reset_transaction marks resetting, then clears', () => {
